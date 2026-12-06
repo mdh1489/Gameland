@@ -411,3 +411,6 @@ def unregister_push_token(body: PushToken, user_id: str = Depends(get_user_id)):
     with pool.connection() as conn:
         conn.execute("DELETE FROM device_push_tokens WHERE token=%s AND user_id=%s", (body.token,user_id))
         conn.commit()
+
+from app.hunts import router as hunts_router
+app.include_router(hunts_router)
