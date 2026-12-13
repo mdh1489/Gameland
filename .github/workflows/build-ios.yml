@@ -1,0 +1,18 @@
+name: Gameland iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Verify macOS
+        run: sw_vers
+
+      - name: Verify Xcode
+        run: xcodebuild -version
+
+      - name: Verify iPhone SDK
+        run: xcrun --sdk iphoneos --show-sdk-path
