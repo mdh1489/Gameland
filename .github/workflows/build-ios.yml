@@ -72,10 +72,26 @@ jobs:
         run: |
           npx expo prebuild --platform ios --no-install
 
-      - name: Install CocoaPods
+            - name: Install CocoaPods
         run: |
           cd ios
-          pod install
+
+          for attempt in 1 2 3; do
+            echo "CocoaPods installation attempt $attempt"
+
+            if pod install --repo-update --verbose; then
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 3 ]; then
+              echo "Resetting CocoaPods trunk repository..."
+              pod repo remove trunk || true
+              sleep 15
+            fi
+          done
+
+          echo "ERROR: CocoaPods installation failed after 3 attempts"
+          exit 1
 
       - name: Build unsigned iPhone application
         run: |
