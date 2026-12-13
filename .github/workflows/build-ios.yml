@@ -18,6 +18,8 @@ jobs:
 
     env:
       CI: "true"
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+      EXPO_PUBLIC_MAP_STYLE_URL: ${{ vars.EXPO_PUBLIC_MAP_STYLE_URL }}
 
     steps:
       - name: Checkout source code
@@ -38,6 +40,33 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Validate application configuration
+        run: |
+          set -e
+
+          if [[ "$EXPO_PUBLIC_API_URL" != https://* ]]; then
+            echo "ERROR: Missing or invalid API URL"
+            exit 1
+          fi
+
+          if [[ "$EXPO_PUBLIC_MAP_STYLE_URL" != https://* ]]; then
+            echo "ERROR: Missing or invalid map style URL"
+            exit 1
+          fi
+
+          echo "Checking backend API..."
+          curl --fail --silent --show-error \
+            --retry 3 --max-time 90 \
+            "${EXPO_PUBLIC_API_URL%/}/health"
+
+          echo "Checking MapTiler..."
+          curl --fail --silent --show-error \
+            --retry 3 --max-time 60 \
+            "$EXPO_PUBLIC_MAP_STYLE_URL" \
+            -o /dev/null
+
+          echo "Application configuration validated."
 
       - name: Generate native iOS project
         run: |
