@@ -1,0 +1,6 @@
+- Use detailed online Streets, Satellite, and Topographic map styles instead of MapLibre demo tiles; restrict offline downloads to a custom licensed provider.
+- Keep appearance as a device-local preference; route Local Laws and North Carolina harvest reporting to the external state resources.
+- Use one overview marker per named Game Land and fit the full extent of its separate tracts across regions.
+- Show bundled Game Land trails and access roads from zoom 11 with a distinct color and line pattern for each route category.
+- Keep Hunt Details read-only and fit its native map to the recorded route and saved locations.
+- Use the authenticated active hunt to drive Start Hunt and End Hunt while preserving their location sharing behavior.

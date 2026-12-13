@@ -1,0 +1,57 @@
+diff --git a/dist/runtime/components.js b/dist/runtime/components.js
+index 8835a2d9705857c11ed70b242266f9790542d408..7cad0140d2b50b7a4ea292f9b5e6089098bb0267 100644
+--- a/dist/runtime/components.js
++++ b/dist/runtime/components.js
+@@ -5,7 +5,6 @@ const react_native_1 = require("react-native");
+ const api_1 = require("./api");
+ (0, api_1.cssInterop)(react_native_1.Image, { className: "style" });
+ (0, api_1.cssInterop)(react_native_1.Pressable, { className: "style" });
+-(0, api_1.cssInterop)(react_native_1.SafeAreaView, { className: "style" });
+ (0, api_1.cssInterop)(react_native_1.Switch, { className: "style" });
+ (0, api_1.cssInterop)(react_native_1.Text, { className: "style" });
+ (0, api_1.cssInterop)(react_native_1.TouchableHighlight, { className: "style" });
+@@ -32,10 +31,6 @@ const api_1 = require("./api");
+     columnWrapperClassName: "columnWrapperStyle",
+     contentContainerClassName: "contentContainerStyle",
+ });
+-(0, api_1.remapProps)(react_native_1.ImageBackground, {
+-    className: "style",
+-    imageClassName: "imageStyle",
+-});
+ (0, api_1.remapProps)(react_native_1.KeyboardAvoidingView, {
+     className: "style",
+     contentContainerClassName: "contentContainerStyle",
+diff --git a/src/runtime/components.ts b/src/runtime/components.ts
+index c46327efce7f8e6268a4de4cd2ff86cdc90268fa..879d21bbf3e9e130cb9aa7a2a366b93dfd3b818c 100644
+--- a/src/runtime/components.ts
++++ b/src/runtime/components.ts
+@@ -4,10 +4,8 @@ import {
+   ActivityIndicator,
+   FlatList,
+   Image,
+-  ImageBackground,
+   KeyboardAvoidingView,
+   Pressable,
+-  SafeAreaView,
+   ScrollView,
+   StatusBar,
+   Switch,
+@@ -24,7 +22,6 @@ import { cssInterop, remapProps } from "./api";
+ 
+ cssInterop(Image, { className: "style" });
+ cssInterop(Pressable, { className: "style" });
+-cssInterop(SafeAreaView, { className: "style" });
+ cssInterop(Switch, { className: "style" });
+ cssInterop(Text, { className: "style" });
+ cssInterop(TouchableHighlight, { className: "style" });
+@@ -52,10 +49,6 @@ remapProps(FlatList, {
+   columnWrapperClassName: "columnWrapperStyle",
+   contentContainerClassName: "contentContainerStyle",
+ });
+-remapProps(ImageBackground, {
+-  className: "style",
+-  imageClassName: "imageStyle",
+-});
+ remapProps(KeyboardAvoidingView, {
+   className: "style",
+   contentContainerClassName: "contentContainerStyle",

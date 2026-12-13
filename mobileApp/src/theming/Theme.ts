@@ -1,0 +1,57 @@
+import type { TextStyle } from 'react-native';
+
+export type ThemeName = 'light' | 'dark';
+export type Typography = {
+  fontSize: string;
+  fontWeight: Extract<NonNullable<TextStyle['fontWeight']>, string>;
+  fontStyle: NonNullable<TextStyle['fontStyle']>;
+  fontFamily?: string;
+};
+export type Theme = {
+  name: ThemeName;
+  colors: {
+    background: string;
+    foreground: string;
+    card: string;
+    cardForeground: string;
+    popover: string;
+    popoverForeground: string;
+    primary: string;
+    primaryForeground: string;
+    secondary: string;
+    secondaryForeground: string;
+    tertiary: string;
+    tertiaryForeground: string;
+    muted: string;
+    mutedForeground: string;
+    accent: string;
+    accentForeground: string;
+    destructive: string;
+    destructiveForeground: string;
+    success: string;
+    successForeground: string;
+    warning: string;
+    warningForeground: string;
+    border: string;
+    input: string;
+    ring: string;
+    overlay: string;
+    notification: string;
+    notificationForeground: string;
+    authBackground: string;
+    authCard: string;
+    authForeground: string;
+    authPrimary: string;
+    authPrimaryForeground: string;
+    authSecondary: string;
+    authSecondaryForeground: string;
+    markerBorder: string;
+    navigationBackground: string;
+    navigationForeground: string;
+    locationStart: string;
+    locationStartForeground: string;
+    locationStop: string;
+    locationStopForeground: string;
+  };
+  typography: Record<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'caption' | 'button', Typography>;
+};
