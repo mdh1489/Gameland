@@ -41,7 +41,7 @@ jobs:
 
       - name: Generate native iOS project
         run: |
-          npx expo prebuild --platform ios --no-install --npm
+          npx expo prebuild --platform ios --no-install
 
       - name: Install CocoaPods
         run: |
