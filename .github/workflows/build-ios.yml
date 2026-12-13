@@ -38,9 +38,6 @@ jobs:
           pod --version
           xcrun --sdk iphoneos --show-sdk-path
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Validate application configuration
         run: |
           set -e
@@ -68,11 +65,14 @@ jobs:
 
           echo "Application configuration validated."
 
+      - name: Install dependencies
+        run: npm ci
+
       - name: Generate native iOS project
         run: |
           npx expo prebuild --platform ios --no-install
 
-            - name: Install CocoaPods
+      - name: Install CocoaPods
         run: |
           cd ios
 
@@ -96,6 +96,12 @@ jobs:
       - name: Build unsigned iPhone application
         run: |
           WORKSPACE=$(find ios -maxdepth 1 -name "*.xcworkspace" -print -quit)
+
+          if [ -z "$WORKSPACE" ]; then
+            echo "ERROR: Xcode workspace not found"
+            exit 1
+          fi
+
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
 
           echo "Workspace: $WORKSPACE"
@@ -119,7 +125,7 @@ jobs:
             -maxdepth 1 -name "*.app" -print -quit)
 
           if [ -z "$APP_PATH" ]; then
-            echo "Application bundle not found"
+            echo "ERROR: Application bundle not found"
             exit 1
           fi
 
